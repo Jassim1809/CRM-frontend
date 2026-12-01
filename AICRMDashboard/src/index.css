@@ -1,42 +1,82 @@
 @import "tailwindcss";
 
 /* ─────────────────────────────────────────────────────────────
-   Quixotic CRM — design tokens (Tailwind v4 @theme)
-   A muted "fintech sage" palette inspired by the reference UI:
-   soft gray canvas, white cards, forest-green brand accent.
+   Universal CRM — Black & Purple Design Tokens (Tailwind v4 @theme)
+   Obsidian black canvas, charcoal-black cards, vibrant purple brand
+   accents, and Open Sans typography across the entire workspace.
    ───────────────────────────────────────────────────────────── */
 @theme {
-  /* Brand sky-blue scale */
-  --color-brand-50: #f0f9ff;
-  --color-brand-100: #e0f2fe;
-  --color-brand-200: #bae6fd;
-  --color-brand-300: #7dd3fc;
-  --color-brand-400: #38bdf8;
-  --color-brand-500: #0ea5e9;
-  --color-brand-600: #0284c7;
-  --color-brand-700: #0369a1;
-  --color-brand-800: #075985;
-  --color-brand-900: #0c4a6e;
+  /* Brand Purple scale (tuned for dark black surfaces) */
+  --color-brand-50: #211538;
+  --color-brand-100: #2f1d52;
+  --color-brand-200: #482b7c;
+  --color-brand-300: #7c3aed;
+  --color-brand-400: #a855f7;
+  --color-brand-500: #9333ea;
+  --color-brand-600: #7e22ce;
+  --color-brand-700: #c084fc;
+  --color-brand-800: #d8b4fe;
+  --color-brand-900: #e9d5ff;
+  --color-brand-950: #f3e8ff;
 
-  /* Semantic surfaces — white canvas, cards defined by a hairline + shadow */
-  --color-canvas: #ffffff;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f1f5f9;
-  --color-ink: #0f172a;
-  --color-ink-soft: #64748b;
-  --color-line: #e8eef3;
+  /* Semantic surfaces — deep black canvas & elevated dark cards */
+  --color-canvas: #09090b;
+  --color-surface: #121217;
+  --color-surface-muted: #1b1a23;
+  --color-ink: #f8fafc;
+  --color-ink-soft: #a1a0b3;
+  --color-line: #272534;
 
-  /* Typography */
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Sora", "Inter", system-ui, sans-serif;
+  /* Status & badge tints harmonized for dark black surfaces */
+  --color-sky-50: #161b33;
+  --color-sky-100: #1e2647;
+  --color-sky-600: #818cf8;
+  --color-sky-700: #a5b4fc;
 
-  /* Radii & shadows — soft, rounded SaaS feel */
+  --color-violet-50: #23153c;
+  --color-violet-100: #311d54;
+  --color-violet-600: #c084fc;
+  --color-violet-700: #d8b4fe;
+
+  --color-amber-50: #291d12;
+  --color-amber-100: #3b2816;
+  --color-amber-600: #fbbf24;
+  --color-amber-700: #fcd34d;
+  --color-amber-800: #fde68a;
+  --color-amber-900: #fef3c7;
+
+  --color-rose-50: #2c1420;
+  --color-rose-100: #3f1b2d;
+  --color-rose-600: #fb7185;
+  --color-rose-700: #fda4af;
+
+  --color-emerald-50: #112922;
+  --color-emerald-100: #16382e;
+  --color-emerald-600: #34d399;
+  --color-emerald-700: #6ee7b7;
+
+  --color-teal-100: #152e2b;
+  --color-teal-700: #5eead4;
+
+  --color-indigo-50: #1d183b;
+  --color-indigo-600: #a5b4fc;
+
+  --color-slate-50: #181820;
+  --color-slate-100: #21202c;
+  --color-slate-500: #94a3b8;
+  --color-slate-600: #cbd5e1;
+
+  /* Typography — Open Sans across body and headings */
+  --font-sans: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Radii & shadows — deep dark elevation with subtle purple glow */
   --radius-xl: 1rem;
   --radius-2xl: 1.5rem;
   --radius-3xl: 2rem;
-  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px -12px rgba(16, 24, 40, 0.12);
-  --shadow-soft: 0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.04);
-  --shadow-pop: 0 12px 40px -12px rgba(16, 24, 40, 0.25);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 24px -12px rgba(147, 51, 234, 0.14);
+  --shadow-soft: 0 1px 3px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-pop: 0 16px 44px -12px rgba(0, 0, 0, 0.7), 0 0 24px -8px rgba(168, 85, 247, 0.25);
 }
 
 /* Base resets ─────────────────────────────────────────────── */
@@ -48,6 +88,7 @@ html,
 body,
 #root {
   height: 100%;
+  color-scheme: dark;
 }
 
 body {
@@ -60,25 +101,25 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Headings use the display font for a more premium, branded feel */
+/* Headings use Open Sans with crisp letter spacing */
 h1, h2, h3, h4 {
   font-family: var(--font-display);
   letter-spacing: -0.02em;
 }
 
-/* Custom slim scrollbars to match the polished aesthetic */
+/* Custom slim dark-purple scrollbars */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d4d8d5;
+  background: #2f2b42;
   border-radius: 999px;
   border: 3px solid transparent;
   background-clip: content-box;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #b9bfba;
+  background: #483d6b;
   background-clip: content-box;
 }
 
@@ -89,19 +130,19 @@ h1, h2, h3, h4 {
     border-radius: var(--radius-2xl);
     box-shadow: var(--shadow-card);
   }
-  /* Sky-blue brand gradient used for primary surfaces (buttons, CTAs, hero). */
+  /* Purple brand gradient used for primary surfaces (buttons, CTAs, hero). */
   .brand-gradient {
     background-image: linear-gradient(
       135deg,
-      var(--color-brand-400),
-      var(--color-brand-600)
+      #a855f7,
+      #6b21a8
     );
   }
   .brand-gradient-hover:hover {
     background-image: linear-gradient(
       135deg,
-      var(--color-brand-500),
-      var(--color-brand-700)
+      #9333ea,
+      #581c87
     );
   }
   .no-scrollbar::-webkit-scrollbar {

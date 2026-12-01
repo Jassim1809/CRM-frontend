@@ -36,7 +36,7 @@ export default function Login() {
   // Convenience: pre-fill the seeded demo credentials with universal dummy email.
   const useDemo = () => {
     setValue("email", "jassim@example.com");
-    setValue("password", "Test@1234");
+    setValue("password", "Jassim");
   };
 
   return (

@@ -9,7 +9,7 @@ export function IconButton({ className, variant = "outline", children, ...props 
     outline:
       "border border-line bg-surface text-ink-soft hover:text-ink hover:bg-surface-muted",
     ghost: "text-ink-soft hover:text-ink hover:bg-surface-muted",
-    solid: "bg-brand-600 text-white hover:bg-brand-700",
+    solid: "bg-brand-600 text-white hover:bg-brand-500",
     muted: "bg-surface-muted text-ink-soft hover:text-ink hover:bg-line/60",
   };
   return (
