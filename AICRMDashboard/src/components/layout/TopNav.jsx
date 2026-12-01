@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { Search, Bell, Menu, ChevronDown, User, LogOut, Sparkles } from "lucide-react";
 import {
@@ -9,7 +9,7 @@ import {
   DropdownLabel,
   DropdownSeparator,
 } from "../ui";
-import { SearchModal } from "../common/SearchModal";
+import { SearchModal } from "../common/SearchModal.jsx";
 import { NotificationsPopover } from "../common/NotificationsPopover";
 import { useAuth } from "../../context/AuthContext";
 import { cn } from "../../lib/utils";
@@ -31,6 +31,7 @@ export function TopNav({ onMenuClick }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(3);
+  const notificationRef = useRef(null);
 
   // Global Ctrl+K / Cmd+K shortcut
   useEffect(() => {
@@ -46,7 +47,7 @@ export function TopNav({ onMenuClick }) {
 
   return (
     <>
-      <header className="flex items-center gap-3">
+      <header className="relative z-30 flex items-center gap-3">
         {/* Brand */}
         <div className="flex items-center gap-2.5 pr-2">
           <div className="brand-gradient flex h-9 w-9 items-center justify-center rounded-xl text-white">
@@ -91,17 +92,19 @@ export function TopNav({ onMenuClick }) {
         <div className="relative ml-auto flex items-center gap-2">
           {/* Search Button */}
           <IconButton
+            type="button"
             onClick={() => setSearchOpen(true)}
             aria-label="Search CRM (Cmd+K)"
-            className="hidden sm:inline-flex"
+            className="inline-flex"
             title="Search CRM (Cmd+K)"
           >
             <Search className="h-[18px] w-[18px]" />
           </IconButton>
 
           {/* Notifications Button */}
-          <div className="relative">
+          <div ref={notificationRef} className="relative">
             <IconButton
+              type="button"
               onClick={() => setNotificationsOpen((prev) => !prev)}
               aria-label="Notifications"
               className={cn("relative transition", notificationsOpen && "bg-surface-muted text-ink")}
@@ -118,6 +121,7 @@ export function TopNav({ onMenuClick }) {
               open={notificationsOpen}
               onClose={() => setNotificationsOpen(false)}
               onUnreadCountChange={setUnreadCount}
+              containerRef={notificationRef}
             />
           </div>
 
